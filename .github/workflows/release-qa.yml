@@ -30,6 +30,10 @@ jobs:
         run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
       - name: Rebuild CLDF, SQLite, wide tables and project website
         run: bash build/build.sh
+      - name: Check that the site script parses
+        run: node --check build/site/site.js
+      - name: Ensure rebuilt CLDF and wide tables match the committed release
+        run: git diff --exit-code -- cldf tables
       - name: Report generated release differences
         run: |
           git status --short -- cldf db tables docs

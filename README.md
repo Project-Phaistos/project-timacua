@@ -14,6 +14,8 @@ A CLDF database comparing Timucua with the Muskogean languages of the Southeast 
 | `docs/` | The project website: one self-contained `index.html` explaining the data, with charts and a word-by-word explorer. |
 | `build/` | `build.sh` rebuilds `cldf/`, `db/`, `tables/` and the website from the analysis source package. The website's sources are in `build/site/`. |
 | `tools/timucua_text/` | A provenance-first, uncertainty-aware schema and CSV validator for future archival text annotation; no new Timucua transcriptions are claimed. |
+| `sources/` | Index of Broadwell's September 2024 Timucua dictionary (the PDF at the repository root): parsed headwords, exact-form matches against the CLDF, a three-candidate audit and a semantic review queue. Described in `sources/BROADWELL_DICTIONARY_INDEX.md`; built by the scripts in `tools/`. |
+| `qa/` | Release, calibration, source-audit and SQLite-comparison checks (see `qa/README.md`). |
 
 ### Languages
 

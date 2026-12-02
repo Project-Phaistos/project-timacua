@@ -92,4 +92,6 @@ Muskogean loans: the label does not name a donor language.
 - broadwell_dictionary_index.csv: parsed headword metadata and source page.
 - broadwell_cldf_exact_form_matches.csv: exact-form screening against the
   Timucua forms already in the CLDF.
-- broadwell_candidate_audit.csv: manual assessment of the comparisons above.\n- broadwell_semantic_review.csv: page-linked review queue; raw fragments only,\n  with normalized meanings and concept links awaiting human annotation.
+- broadwell_candidate_audit.csv: manual assessment of the comparisons above.
+- broadwell_semantic_review.csv: page-linked review queue; raw fragments only,
+  with normalized meanings and concept links awaiting human annotation.
