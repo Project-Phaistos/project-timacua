@@ -5,13 +5,14 @@
   "findings": [
     {
       "id": "timucua-strong-tier-threshold",
-      "severity": "high",
+      "severity": "info",
       "source": "analysis/src/07_run_workstream_b.py",
       "assessable_criteria": 5,
       "strong_tier_threshold": 6,
       "unreachable": true,
-      "finding": "The code counts 5 assessable criteria but requires 6 for the strong tier. That branch is unreachable; no candidate can receive this tier.",
-      "recommended_resolution": "Decide and document whether strong requires all assessable criteria or whether additional criteria must be adjudicated. Do not silently lower the threshold: C5/C6 are explicitly unassessed and this is a scientific decision."
+      "preregistered_as_unreachable": true,
+      "finding": "The code counts 5 assessable criteria and requires 6 for the strong tier, so no candidate can receive it. The frozen pre-registration states this limit in its tier rule, so the code implements the registered rule.",
+      "recommended_resolution": "None for the pilot. The strong tier opens only when C5 (opacity) and C6 (chronology) are adjudicated; changing the threshold would depart from the pre-registration."
     },
     {
       "id": "timucua-external-data-path",
