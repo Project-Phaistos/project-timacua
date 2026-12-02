@@ -51,6 +51,10 @@ jobs:
         run: python qa/calibration_report.py
       - name: Ensure calibration output is reproducible
         run: git diff --exit-code -- qa/calibration_report.json
+      - name: Validate Broadwell dictionary index and review queue
+        run: |
+          python tools/validate_broadwell_dictionary_index.py
+          python tools/validate_broadwell_semantic_review.py
       - name: Unit-test archival-text annotation validator
         run: python -m unittest discover -s tests -v
       - name: Validate archival-text annotation prototype

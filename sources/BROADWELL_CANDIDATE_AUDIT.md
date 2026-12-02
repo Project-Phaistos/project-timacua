@@ -1,6 +1,6 @@
 # Broadwell dictionary check of three exploratory Timucua–Muskogean comparisons
 
-Source checked: George Aaron Broadwell, *A Timucua–English–Spanish Dictionary*, draft September 2024. Page numbers below refer to the PDF stored at the repository root.
+Source checked: George Aaron Broadwell, *A Timucua–English–Spanish Dictionary*, draft September 2024. Page numbers below refer to the September 2024 PDF, which is not redistributed in this repository.
 
 This is a source audit of the Timucua side of three previously proposed comparisons. It is not a cognacy or borrowing judgment.
 

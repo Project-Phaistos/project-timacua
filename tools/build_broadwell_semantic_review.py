@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Create a conservative, human-reviewable semantic annotation queue.
 
-The extracted fragment is deliberately labelled raw: Broadwell's PDF often
-runs English and Spanish together without a separator, and entries may contain
-multiple senses. This script does not infer normalized meanings.
+Each record points to a dictionary entry by headword, PDF page and source
+line. No definition or example text is copied from the dictionary, and this
+script does not infer normalized meanings.
 """
 from __future__ import annotations
 import csv, hashlib, re
@@ -14,7 +14,7 @@ source = root / "broadwell-dictionary.txt"
 index_path = root / "sources/broadwell_dictionary_index.csv"
 out_path = root / "sources/broadwell_semantic_review.csv"
 if not source.exists():
-    raise SystemExit("Missing broadwell-dictionary.txt; run the PDF extraction workflow first.")
+    raise SystemExit("Missing broadwell-dictionary.txt; see sources/BROADWELL_DICTIONARY_INDEX.md, 'Rebuilding'.")
 
 with index_path.open(encoding="utf-8-sig", newline="") as f:
     index_rows = list(csv.DictReader(f))
@@ -39,19 +39,11 @@ for i, raw in enumerate(lines):
     if start_re.match(clean):
         starts.append((i, clean, page))
 
-pos_re = re.compile(r"^(nprop|pron|adj|adv|quant|post|prep|conj|interj|num|vt|vi|v|n)\b")
 rows = []
 for ordinal, (line_no, first, page_no) in enumerate(starts, 1):
     # Use the corresponding parser row as the stable metadata source.
     meta = index_rows[ordinal - 1] if ordinal <= len(index_rows) else {}
     head = re.match(r"^(\S+)", first).group(1)
-    rest = first[len(head):].strip()
-    phon = re.match(r"^\[([^\]]+)\]\s*(.*)$", rest)
-    after_phon = phon.group(2) if phon else rest
-    pos = pos_re.match(after_phon)
-    fragment = after_phon[pos.end():].strip() if pos else after_phon
-    fragment = re.sub(r"\s*\[Status\s+[^\]]+\].*$", "", fragment, flags=re.I)
-    fragment = fragment[:180].strip()
     key = f"{ordinal}|{head}|{meta.get('phonetic_form','')}|{page_no}"
     entry_id = "BW-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:12].upper()
     rows.append({
@@ -62,8 +54,6 @@ for ordinal, (line_no, first, page_no) in enumerate(starts, 1):
         "dictionary_status": meta.get("status", ""),
         "pdf_page": meta.get("pdf_page", page_no),
         "source_line": line_no + 1,
-        "gloss_fragment_raw": fragment,
-        "gloss_fragment_type": "unparsed first-line fragment; may mix English and Spanish",
         "normalized_english_gloss": "",
         "sense_number": "",
         "semantic_domain": "",

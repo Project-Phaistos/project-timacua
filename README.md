@@ -14,7 +14,7 @@ A CLDF database comparing Timucua with the Muskogean languages of the Southeast 
 | `docs/` | The project website: one self-contained `index.html` explaining the data, with charts and a word-by-word explorer. |
 | `build/` | `build.sh` rebuilds `cldf/`, `db/`, `tables/` and the website from the analysis source package. The website's sources are in `build/site/`. |
 | `tools/timucua_text/` | A provenance-first, uncertainty-aware schema and CSV validator for future archival text annotation; no new Timucua transcriptions are claimed. |
-| `sources/` | Index of Broadwell's September 2024 Timucua dictionary (the PDF at the repository root): parsed headwords, exact-form matches against the CLDF, a three-candidate audit and a semantic review queue. Described in `sources/BROADWELL_DICTIONARY_INDEX.md`; built by the scripts in `tools/`. |
+| `sources/` | Index of Broadwell's September 2024 Timucua dictionary: parsed headwords, exact-form matches against the CLDF, a three-candidate audit and a semantic review queue. Described in `sources/BROADWELL_DICTIONARY_INDEX.md`; built by the scripts in `tools/`. |
 | `qa/` | Release, calibration, source-audit and SQLite-comparison checks (see `qa/README.md`). |
 
 ### Languages
@@ -117,6 +117,7 @@ The [reproduction workflow](.github/workflows/reproduce-analysis.yml) runs this 
 - ASJP, WOLD, IDS, WALS and Concepticon data are CC-BY 4.0. Cite them as listed in `cldf/sources.bib` and `analysis/docs/bibliography_and_outreach.md`.
 - Gatschet (1884) is in the public domain.
 - Kimball (1988) Apalachee forms are short citations of a published vocabulary, credited per form.
+- Broadwell's Timucua dictionary is his work and carries no reuse licence. `sources/` holds headword metadata and page references only; the PDF, definitions and examples are not redistributed here. Use the [online dictionary](https://www.webonary.org/timucua/).
 - The Haas (1937) Hitchiti forms are transcribed from a digitized notebook in the Mary R. Haas Papers at the American Philosophical Society. Consult the APS terms before reproducing notebook images or substantial archival material elsewhere.
 
 ## Citation
