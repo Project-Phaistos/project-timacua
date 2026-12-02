@@ -16,33 +16,45 @@ def main():
     with zipfile.ZipFile(ARCHIVE) as archive:
         names = set(archive.namelist())
         required = ("analysis/src/07_run_workstream_b.py", "analysis/src/common.py",
-                    "analysis/src/12_haas1937_boynton_checks.py")
+                    "analysis/src/12_haas1937_boynton_checks.py", "analysis/prereg/PREREGISTRATION.md")
         missing = [name for name in required if name not in names]
         if missing:
             raise SystemExit(f"Missing expected source files in archive: {missing}")
         workstream = archive.read(required[0]).decode("utf-8")
         common = archive.read(required[1]).decode("utf-8")
         source_check = archive.read(required[2]).decode("utf-8")
+        prereg = archive.read(required[3]).decode("utf-8")
 
     denominator = re.search(r'criteria_met_of_(\d+)_assessable', workstream)
     threshold = re.search(r'met\s*>=\s*(\d+)', workstream)
     if not denominator or not threshold:
         raise SystemExit("Could not locate candidate criteria denominator and strong-tier threshold.")
     n_assessable, required_met = int(denominator.group(1)), int(threshold.group(1))
+    unreachable = required_met > n_assessable
+    preregistered = "This is unreachable in the pilot because C5 and C6 cannot be assessed." in prereg
     findings = [{
         "id": "timucua-strong-tier-threshold",
-        "severity": "high" if required_met > n_assessable else "info",
+        "severity": "high" if unreachable and not preregistered else "info",
         "source": required[0],
         "assessable_criteria": n_assessable,
         "strong_tier_threshold": required_met,
-        "unreachable": required_met > n_assessable,
+        "unreachable": unreachable,
+        "preregistered_as_unreachable": preregistered,
         "finding": (
-            f"The code counts {n_assessable} assessable criteria but requires {required_met} "
-            "for the strong tier. That branch is unreachable; no candidate can receive this tier."
-            if required_met > n_assessable else
+            f"The code counts {n_assessable} assessable criteria and requires {required_met} "
+            "for the strong tier, so no candidate can receive it. "
+            + ("The frozen pre-registration states this limit in its tier rule, "
+               "so the code implements the registered rule."
+               if preregistered else
+               "The pre-registration does not state this limit.")
+            if unreachable else
             "The strong-tier threshold does not exceed the assessable-criteria count."
         ),
         "recommended_resolution": (
+            "None for the pilot. The strong tier opens only when C5 (opacity) and C6 "
+            "(chronology) are adjudicated; changing the threshold would depart from the "
+            "pre-registration."
+            if preregistered else
             "Decide and document whether strong requires all assessable criteria or whether "
             "additional criteria must be adjudicated. Do not silently lower the threshold: "
             "C5/C6 are explicitly unassessed and this is a scientific decision."
