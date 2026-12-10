@@ -107,6 +107,13 @@ BIB_EXTRA = r"""
   year = {2026},
   howpublished = {Project Phaistos, analysis/ in this repository}
 }
+@misc{broadwellTimucuaDictionary2024,
+  author = {Broadwell, George Aaron},
+  title = {A Timucua--English--Spanish Dictionary},
+  year = {2024},
+  note = {Draft version, September 2024. Online dictionary and downloadable PDF},
+  url = {https://www.webonary.org/timucua/}
+}
 """
 
 

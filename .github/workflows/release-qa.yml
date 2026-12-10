@@ -30,6 +30,10 @@ jobs:
         run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
       - name: Rebuild CLDF, SQLite, wide tables and project website
         run: bash build/build.sh
+      - name: Check that the site script parses
+        run: node --check build/site/site.js
+      - name: Ensure rebuilt CLDF and wide tables match the committed release
+        run: git diff --exit-code -- cldf tables
       - name: Report generated release differences
         run: |
           git status --short -- cldf db tables docs
@@ -47,6 +51,10 @@ jobs:
         run: python qa/calibration_report.py
       - name: Ensure calibration output is reproducible
         run: git diff --exit-code -- qa/calibration_report.json
+      - name: Validate Broadwell dictionary index and review queue
+        run: |
+          python tools/validate_broadwell_dictionary_index.py
+          python tools/validate_broadwell_semantic_review.py
       - name: Unit-test archival-text annotation validator
         run: python -m unittest discover -s tests -v
       - name: Validate archival-text annotation prototype

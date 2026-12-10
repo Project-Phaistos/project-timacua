@@ -1,7 +1,8 @@
 # Broadwell Timucua dictionary source index
 
 Source: George Aaron Broadwell, *A Timucua–English–Spanish Dictionary*,
-draft version September 2024. The source PDF is stored at the repository root.
+draft version September 2024. The dictionary is Broadwell's work and carries no
+reuse licence, so the PDF is not redistributed in this repository.
 
 The metadata index records headword spellings, any bracketed phonetic form,
 an easily detectable initial part-of-speech label, the dictionary's own status
@@ -53,10 +54,8 @@ The online Webonary version may have changed since this September 2024 draft.
 
 The companion `broadwell_semantic_review.csv` creates one stable, page-linked
 review record for each parsed dictionary entry. It carries the headword,
-phonetic form, source status, PDF page, source line, and a short raw fragment
-from the entry's first line. That fragment is intentionally not presented as
-a normalized English gloss: the PDF often joins English and Spanish without a
-separator, and some entries contain multiple senses.
+phonetic form, source status, PDF page and source line, so a reviewer can
+find the entry in the dictionary. It copies no definition or example text.
 
 The normalized gloss, sense number, semantic domain, Concepticon ID, and CLDF
 parameter ID are completed for three manually reviewed examples: `efa` “dog”,
@@ -92,4 +91,17 @@ Muskogean loans: the label does not name a donor language.
 - broadwell_dictionary_index.csv: parsed headword metadata and source page.
 - broadwell_cldf_exact_form_matches.csv: exact-form screening against the
   Timucua forms already in the CLDF.
-- broadwell_candidate_audit.csv: manual assessment of the comparisons above.\n- broadwell_semantic_review.csv: page-linked review queue; raw fragments only,\n  with normalized meanings and concept links awaiting human annotation.
+- broadwell_candidate_audit.csv: manual assessment of the comparisons above.
+- broadwell_semantic_review.csv: page-linked review queue, with normalized
+  meanings and concept links awaiting human annotation.
+
+## Rebuilding
+
+Download the September 2024 PDF from the dictionary's download page at
+https://www.webonary.org/timucua/ and check that its SHA-256 is
+04af325890c62865587b42e966b11fc4c895792219b5603d7a89d83637548423.
+A later draft will give different counts. Then, from the repository root:
+
+    pdftotext -layout <downloaded.pdf> broadwell-dictionary.txt
+    python tools/build_broadwell_dictionary_index.py
+    python tools/build_broadwell_semantic_review.py

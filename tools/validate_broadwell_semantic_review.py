@@ -8,7 +8,7 @@ with path.open(encoding="utf-8-sig", newline="") as f:
     rows = list(csv.DictReader(f))
 assert len(rows) == 3770, f"Expected 3,770 entry records, got {len(rows)}"
 assert len({r["entry_id"] for r in rows}) == len(rows), "Entry IDs are not unique"
-assert all(r["gloss_fragment_type"].startswith("unparsed") for r in rows)
+assert "gloss_fragment_raw" not in rows[0], "Dictionary text must not be redistributed in the review queue"
 assert all(r["pdf_page"].isdigit() for r in rows)
 for row in rows:
     if row["review_decision"] == "needs_human_review":
