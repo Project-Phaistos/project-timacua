@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / "cldf/tests.csv"
 CONTROL_TYPES = {
- "CAL_MOBILIAN_JARGON_x_CHOCTAW": ("pidgin_contact", "Mobilian Jargon is a Muskogean-based pidgin used as an interlingual medium; this is a pidgin/lexifier diagnostic."),
- "CAL_MIKASUKI_x_CREEK": ("inheritance", "Mikasuki and Creek are Muskogean languages; this is an inherited-cognacy control, not an independent contact-positive example."),
+ "CAL_MOBILIAN_JARGON_x_CHOCTAW": ("pidgin_contact", "Mobilian Jargon is described as a Muskogean-based pidgin and interlingual medium among diverse Southeastern groups; this is a pidgin/lexifier diagnostic, not a simple donor-recipient loan inventory."),
+ "CAL_MIKASUKI_x_CREEK": ("inheritance", "Mikasuki and Creek are members of the Muskogean family; this is an inherited-cognacy control, not an independent contact-positive example."),
  "CAL_KOASATI_x_ALABAMA": ("inheritance", "Koasati and Alabama are related Muskogean languages; this is an inherited-cognacy control, not an independent contact-positive example."),
  "CAL_YUCHI_x_CREEK": ("contact_context", "Yuchi communities were historically associated with Creek-speaking towns and later relocated alongside Creek neighbors. The cited sources establish contact context, not a gold-standard list of Yuchi-to-Creek lexical loans."),
  "CAL_NATCHEZ_x_CREEK": ("contact_context", "Haas's Natchez consultants spoke Creek, which served as an intermediary language, and archival records note Natchez materials made after Creek. This establishes a contact context, not a fully adjudicated list of lexical loans for this exact test."),

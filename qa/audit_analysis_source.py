@@ -31,7 +31,7 @@ def main():
         raise SystemExit("Could not locate candidate criteria denominator and strong-tier threshold.")
     n_assessable, required_met = int(denominator.group(1)), int(threshold.group(1))
     unreachable = required_met > n_assessable
-    preregistered = "This is unreachable in the pilot because C5 and C6 cannot be assessed." in prereg
+    preregistered = "unreachable in the pilot because C5 and C6 cannot be assessed" in prereg
     findings = [{
         "id": "timucua-strong-tier-threshold",
         "severity": "high" if unreachable and not preregistered else "info",
@@ -43,7 +43,7 @@ def main():
         "finding": (
             f"The code counts {n_assessable} assessable criteria and requires {required_met} "
             "for the strong tier, so no candidate can receive it. "
-            + ("The frozen pre-registration states this limit in its tier rule, "
+            + ("The pre-registration states this limit in its tier rule, "
                "so the code implements the registered rule."
                if preregistered else
                "The pre-registration does not state this limit.")
@@ -81,10 +81,10 @@ def main():
         "separate_corrected_count_present": h1_bug,
         "finding": (
             "The addendum source-check script explicitly recomputes the H1 absent count because "
-            "the frozen H1 output contains -6 from bitwise inversion of an object column."
+            "the archived H1 output contains -6 from bitwise inversion of an object column."
             if h1_bug else "No explicit H1 count correction was detected."
         ),
-        "recommended_resolution": "Keep the corrected count as the cited value and retain the frozen output only for audit history.",
+        "recommended_resolution": "Keep the corrected count as the cited value and retain the original output only for audit history.",
     })
     report = {
         "title": "Timucua archived analysis source audit",

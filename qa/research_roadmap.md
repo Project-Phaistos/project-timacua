@@ -4,7 +4,7 @@
 
 The public release contains 67 languages, 100 concepts, 6,799 forms, 2,424 cognate judgments, 607 comparisons, 32 test rows and 24 place-name records. The release rebuild and integrity workflows verify that the published CLDF, SQLite database, tables and website can be reconstructed consistently.
 
-Those checks are not a rerun of the linguistic analyses. The downstream analysis reproduction is a separate workflow and must complete successfully before its outputs can be treated as newly reproduced results. The current contact-detection audit contains five positive controls (three detected, two missed); this is too small and heterogeneous to estimate general sensitivity, and there is no defensible negative-control panel from which to estimate specificity.
+Those checks are not a rerun of the linguistic analyses. The downstream analysis reproduction is a separate workflow and must complete successfully before its outputs can be treated as newly reproduced results. The current contact-detection audit contains five heterogeneous diagnostic cases: two inheritance checks, one pidgin/lexifier comparison and two contact-context stress tests. Three are detected and two are not, but the aggregate 3/5 is not a sensitivity estimate; there is no defensible negative-control panel from which to estimate specificity.
 
 No new Timucua transcription, archival permission, or independent expert adjudication is claimed by this roadmap.
 
@@ -24,7 +24,7 @@ Acceptance: a green full analysis run, archived outputs, an environment/provenan
 - Keep the corrected H1 absent count (0 of 3 checkable Hitchiti concepts) as the displayed result; preserve the original erroneous value only as an audit note, not as a result.
 - Ensure the source archive, working scripts and documentation agree about the H1 calculation.
 - Add a direct unit test for nullable/object Boolean handling and missing-value exclusion.
-- Add an automated check that no workflow invokes the obsolete hash-freeze helper or creates its hash manifest.
+- Add an automated check that the reproduction workflow does not create an extra run-specific hash manifest.
 - Record dependencies as a reproducible environment artifact from the successful workflow; do not describe an unpinned install list as a lockfile.
 
 Acceptance: source audit reports no unresolved runtime-path issue, H1 unit test passes, and CI confirms the documented commands match the archive.
@@ -33,7 +33,7 @@ Acceptance: source audit reports no unresolved runtime-path issue, H1 unit test 
 
 ### Existing benchmark
 
-The existing five positive controls are useful diagnostic examples, not a representative validation sample. The method detects 3/5, and misses Yuchi–Creek (33 shared concepts) and Natchez–Creek (38). This warns against using the present null result to exclude small or localized contact.
+The existing five cases are heterogeneous diagnostics, not a representative validation sample. The method detects both same-family inheritance cases and the Mobilian Jargon–Choctaw pidgin/lexifier case, but not the Yuchi–Creek and Natchez–Creek contact-context stress tests at 33 and 38 concepts. These results do not estimate sensitivity. See [`calibration_controls.md`](calibration_controls.md) for source classification.
 
 ### New benchmark protocol
 
