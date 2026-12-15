@@ -45,7 +45,7 @@ The project website is published from `docs/` on the `main` branch using GitHub 
 
 ## Release integrity checks
 
-Run `python qa/check_release.py` to verify CLDF release integrity and `python qa/calibration_report.py` to reproduce the five-control contact-detection audit. The audit shows 3 detections and 2 misses, including the Yuchi–Creek and Natchez–Creek positive controls; it is not a general sensitivity estimate and the current controls do not estimate specificity. The [GitHub Actions release check](.github/workflows/release-qa.yml) also expands the archived source, rebuilds the CLDF, SQLite database, wide tables and website, validates the rebuilt data, runs unit tests for the archival-text annotation validator and checks that the calibration report is reproducible. The text annotation prototype preserves source spelling separately from normalization, segmentation and interpretation; it contains no invented transcriptions. See [`qa/README.md`](qa/README.md) and [`tools/timucua_text/`](tools/timucua_text/README.md).
+Run `python qa/check_release.py` to verify CLDF release integrity and `python qa/calibration_report.py` to reproduce the five-case diagnostic audit. The cases mix inheritance, a pidgin/lexifier comparison and contact-context stress tests; the aggregate 3/5 is not a sensitivity estimate. See [`qa/calibration_controls.md`](qa/calibration_controls.md). The [GitHub Actions release check](.github/workflows/release-qa.yml) also expands the archived source, rebuilds the CLDF, SQLite database, wide tables and website, validates the rebuilt data, runs unit tests for the archival-text annotation validator and checks that the calibration report is reproducible. The text annotation prototype preserves source spelling separately from normalization, segmentation and interpretation; it contains no invented transcriptions. See [`qa/README.md`](qa/README.md) and [`tools/timucua_text/`](tools/timucua_text/README.md).
 
 ## Quick start
 
@@ -69,7 +69,7 @@ Or with pycldf: `Wordlist.from_metadata("cldf/Wordlist-metadata.json")`.
 ## Results so far
 
 - **H2 (pre-registered): no large Timucua layer detected.** Mikasuki residue × Timucua gives z = 0.64 and p = 0.2594; the two-way maximum is p = 0.5686. Timucua ranks 29th of 51 candidate donors. This does not rule out smaller or localised contact.
-- **The null is bounded.** The same design detects inheritance and pidginization but misses documented Yuchi–Creek and Natchez–Creek contact at 33 to 38 concepts. It rules out only a large layer.
+- **The null is bounded.** The existing diagnostic set detects the two inheritance comparisons and the Mobilian Jargon–Choctaw pidgin/lexifier comparison, but not the Yuchi–Creek and Natchez–Creek contact-context stress tests at 33 to 38 concepts. These cases do not establish a general sensitivity estimate; the null result should not be used to exclude smaller or localized contact.
 - **H1:** the 3 Mikasuki residue words covered by 1880s Hitchiti (who, tree, fire) are all attested there, so they predate the move to Florida.
 - **H4:** Apalachee x Timucua is null too (z = −0.70).
 - **Lexical leads:** Gatschet explicitly reports Maskoki *ífa* 'dog' as transferred into Timucua; retain this as historically documented transfer. Timucua *ilaqe* 'night' and Muskogean *niɬaki* remain an exploratory comparison because regular sound correspondences have not been established. Do not treat Timucua *neha* 'grease' and Muskogean *niha* as a supported match: the current source audit does not establish the required meaning on the Muskogean side.

@@ -11,9 +11,11 @@ Run from the repository root:
 
 ## Contact-detection calibration
 
-The calibration audit isolates five existing positive-control tests. Three are detected and two are missed. The missed Yuchi–Creek and Natchez–Creek controls show why a null result cannot rule out small or localized contact layers. Five selected controls do not estimate general sensitivity, and the current table has no sufficiently defined negative-control panel for estimating specificity.
+The calibration audit classifies five heterogeneous diagnostic cases: two inheritance checks, one pidgin/lexifier comparison, and two contact-context stress tests. Three are detected and two are not, but the aggregate 3/5 is not a sensitivity estimate. See [calibration_controls.md](calibration_controls.md) for source evidence and the distinction between inheritance and contact. The current table has no defensible negative-control panel, so specificity cannot be estimated.
 
 The next experiment is specified in [`calibration_design.md`](calibration_design.md), with an intentionally empty, source-backed control-entry template in [`calibration_controls_template.csv`](calibration_controls_template.csv). The template is not a dataset and contains no invented control examples.
+
+See [`calibration_controls.md`](calibration_controls.md) for the evidence classification of the existing cases.
 
 ## Archived analysis source audit
 
