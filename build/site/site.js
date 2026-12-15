@@ -503,3 +503,34 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawDisc(); drawAll(); });
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
 })();
+
+
+/* Primary section navigation: expose every research section without a long scrolling page. */
+(function () {
+  "use strict";
+  var nav = document.querySelector(".masthead nav");
+  var main = document.getElementById("main");
+  if (!nav || !main) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a[href^='#']"));
+  var sections = Array.prototype.slice.call(main.querySelectorAll(":scope > section[id]"));
+  function activate(id, updateHash) {
+    if (!sections.some(function (section) { return section.id === id; })) id = "findings";
+    sections.forEach(function (section) { section.hidden = section.id !== id; });
+    links.forEach(function (link) {
+      var active = link.getAttribute("href") === "#" + id;
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+      link.classList.toggle("is-active", active);
+    });
+    if (updateHash && window.location.hash !== "#" + id) window.history.replaceState(null, "", "#" + id);
+  }
+  nav.addEventListener("click", function (event) {
+    var link = event.target.closest("a[href^='#']");
+    if (!link || !nav.contains(link)) return;
+    event.preventDefault();
+    activate(link.getAttribute("href").slice(1), true);
+    main.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+  activate(window.location.hash.slice(1) || "findings", false);
+  window.addEventListener("hashchange", function () { activate(window.location.hash.slice(1), false); });
+})();
