@@ -47,7 +47,7 @@ jobs:
         run: python qa/audit_analysis_source.py
       - name: Ensure source audit report is reproducible
         run: git diff --exit-code -- qa/analysis_source_audit.json
-      - name: Audit frozen contact-detection calibration controls
+      - name: Audit existing contact-detection calibration controls
         run: python qa/calibration_report.py
       - name: Ensure calibration output is reproducible
         run: git diff --exit-code -- qa/calibration_report.json
@@ -55,6 +55,7 @@ jobs:
         run: |
           python tools/validate_broadwell_dictionary_index.py
           python tools/validate_broadwell_semantic_review.py
+          python qa/check_candidate_claims.py
       - name: Unit-test archival-text annotation validator
         run: python -m unittest discover -s tests -v
       - name: Validate archival-text annotation prototype

@@ -6,6 +6,7 @@ Run from the repository root:
 - `python qa/calibration_report.py` regenerates the five-positive-control contact-detection summary from the committed test table.
 - `python qa/audit_analysis_source.py` checks the archived analysis code for portability and decision-rule hazards.
 - `python qa/compare_sqlite.py` compares rebuilt SQLite table contents and schema definitions with the committed database.
+- `python qa/check_candidate_claims.py` checks that the public candidate summary reflects the source audit and does not overstate the *neha–niha* comparison.
 - `python -m unittest discover -s tests -v` tests the archival-text annotation validator.
 
 ## Contact-detection calibration

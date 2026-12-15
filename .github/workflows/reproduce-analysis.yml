@@ -24,7 +24,7 @@ jobs:
       - name: Expand archived analysis package
         run: |
           unzip -q analysis_all.zip
-          # Remove the obsolete helper and manifest from this runtime workspace.
+          # The former hash-freeze helper was an erroneous workflow step, not a research requirement.
           rm -f analysis/src/08_freeze_prereg.py analysis/prereg/PREREG_HASHES.txt
       - name: Restore upstream datasets at provenance-recorded commits
         run: |

@@ -11,7 +11,7 @@
       "strong_tier_threshold": 6,
       "unreachable": true,
       "preregistered_as_unreachable": true,
-      "finding": "The code counts 5 assessable criteria and requires 6 for the strong tier, so no candidate can receive it. The pre-registration states this limit in its tier rule, so the code implements the registered rule.",
+      "finding": "The code counts 5 assessable criteria and requires 6 for the strong tier, so no candidate can receive it. The frozen pre-registration states this limit in its tier rule, so the code implements the registered rule.",
       "recommended_resolution": "None for the pilot. The strong tier opens only when C5 (opacity) and C6 (chronology) are adjudicated; changing the threshold would depart from the pre-registration."
     },
     {
@@ -27,8 +27,8 @@
       "severity": "info",
       "source": "analysis/src/12_haas1937_boynton_checks.py",
       "separate_corrected_count_present": true,
-      "finding": "The addendum source-check script explicitly recomputes the H1 absent count because the archived H1 output contains -6 from bitwise inversion of an object column.",
-      "recommended_resolution": "Keep the corrected count as the cited value and retain the original output only for audit history."
+      "finding": "The addendum source-check script explicitly recomputes the H1 absent count because the frozen H1 output contains -6 from bitwise inversion of an object column.",
+      "recommended_resolution": "Keep the corrected count as the cited value and retain the frozen output only for audit history."
     }
   ],
   "scope": "Static source inspection only; no linguistic result or preregistered hypothesis is changed."

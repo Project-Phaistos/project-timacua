@@ -1,7 +1,7 @@
 {
   "title": "Timucua contact-detection calibration audit",
   "source": "cldf/tests.csv",
-  "source_scope": "five frozen positive-control tests; no newly run simulations",
+  "source_scope": "five existing positive-control tests; no newly run simulations",
   "positive_controls": [
     {
       "test": "CAL_MOBILIAN_JARGON_x_CHOCTAW",

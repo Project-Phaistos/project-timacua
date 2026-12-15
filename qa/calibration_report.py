@@ -2,7 +2,7 @@
 """Summarize the committed Timucua contact-detection positive controls.
 
 Run from any directory: python qa/calibration_report.py
-This is an audit of the existing test table, not a fresh execution of the
+This is an audit of the frozen test table, not a fresh execution of the
 underlying permutation pipeline.
 """
 import csv
@@ -20,7 +20,7 @@ def main():
     controls = [
         row for row in rows
         if row.get("Hypothesis", "").strip().lower() == "calibration"
-        and row.get("ID", "").strip().startswith("CAL_")
+        and row.get("Status", "").strip().lower() == "validation (before freezing)"
     ]
     if len(controls) != 5:
         raise SystemExit(f"Expected 5 existing positive controls; found {len(controls)}.")
