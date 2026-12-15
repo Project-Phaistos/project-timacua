@@ -24,6 +24,8 @@ jobs:
       - name: Expand archived analysis package
         run: |
           unzip -q analysis_all.zip
+      - name: Apply maintained archived-source corrections
+        run: python qa/analysis_source_patches.py source
       - name: Restore upstream datasets at provenance-recorded commits
         run: |
           mkdir -p analysis/ext
@@ -73,6 +75,8 @@ jobs:
           python 10_apalachee_h4.py
           python 11_hitchiti_h1.py
           python 12_haas1937_boynton_checks.py
+      - name: Correct H1 summary from Boolean audit output
+        run: python qa/analysis_source_patches.py outputs
       - name: Upload analysis outputs and reproducibility record
         if: always()
         uses: actions/upload-artifact@v4
