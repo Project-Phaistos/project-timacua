@@ -13,6 +13,8 @@ class AnalysisSourcePatchTests(unittest.TestCase):
             src = root / "analysis" / "src"
             src.mkdir(parents=True)
             common = src / "common.py"
+            validation = src / "03_validation.py"
+            validation.write_text('Known case: Spanish loans in nine WOLD languages', encoding="utf-8")
             common.write_text(
                 'ROOT = "/repo/analysis"\nEXT = os.environ.get(\n'
                 '    "TIMUCUA_EXT",\n'
@@ -24,6 +26,7 @@ class AnalysisSourcePatchTests(unittest.TestCase):
             text = common.read_text(encoding="utf-8")
             self.assertIn('os.path.join(ROOT, "ext")', text)
             self.assertNotIn("/tmp/claude-", text)
+            self.assertIn("seven WOLD languages", validation.read_text(encoding="utf-8"))
             patch_source(root)  # idempotent
 
     def test_h1_count_is_corrected_and_original_preserved(self):
