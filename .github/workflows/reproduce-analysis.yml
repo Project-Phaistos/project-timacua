@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - 'analysis_all.zip'
+      - 'qa/analysis_source_patches.py'
+      - 'qa/analysis_reproduction_2026-12.md'
       - '.github/workflows/reproduce-analysis.yml'
 
 permissions:
