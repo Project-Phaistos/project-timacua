@@ -16,7 +16,7 @@
 ## Reproduced findings
 
 - **H2 confirmatory:** retained the null. Mikasuki-residue × Timucua: 15 concepts, ΔS = +0.0243, z = +0.6412, permutation p = 0.2594; two-way maximum p = 0.5686. All 18 H2/robustness variants retained the null.
-- **Candidate screen:** no Mikasuki or Creek candidate survived Benjamini–Hochberg correction; all 42 directional Mikasuki/Creek residue candidates were classified as rejected.
+- **Candidate screen:** no Mikasuki or Creek candidate survived Benjamini–Hochberg correction; all 41 directional Mikasuki/Creek residue candidates were classified as rejected.
 - **H3:** the aggregate test retained the null (63 concepts, ΔS = +0.0163, z = +0.8948, permutation p = 0.1845; two-way maximum p = 0.3922). A separate directional count was 7/63 Muskogean-to-Timucua items with per-item p ≤ .05 (11.1%; one-sided binomial p = 0.0374), versus 0/41 in the reverse residue direction. This does **not** satisfy the aggregate decision rules and is not evidence of a supported contact layer.
 - **H3 placebo screen:** 1 of 50 control languages reached or exceeded the 7/63 rate (Finnish: 10/73, 13.7%). This is a post-hoc diagnostic, not a calibrated estimate of false-positive probability.
 - **H4:** Apalachee × Timucua retained the null (24 concepts, z = -0.699, permutation p = 0.7446; two-way maximum p = 0.9412).
