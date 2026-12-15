@@ -20,7 +20,7 @@ The committed machine-readable findings are in [`analysis_source_audit.json`](an
 
 The archived code counts five assessable criteria and requires six for the strong candidate tier, so no candidate can reach it. That is the registered rule: the pre-registration says the strong tier "is unreachable in the pilot because C5 and C6 cannot be assessed", and the audit checks that the sentence is present. In the pilot no candidate survives Benjamini–Hochberg correction and none meets more than four criteria, so no threshold would have changed a tier. The audit also detects an environment-specific absolute fallback path for external datasets. The H1 source-check script separately corrects an archived negative count of -6 caused by bitwise inversion of an object column.
 
-These findings are reported rather than silently rewriting scientific decisions. The strong tier opens only when C5 (opacity) and C6 (chronology) are adjudicated. The reproduction workflow sets `TIMUCUA_EXT` and restores external datasets at the exact commits recorded in `cldf/provenance.json`. The former hash-freeze helper has been removed from the reproduction sequence; the pre-registered hypotheses and decision rules remain unchanged.
+These findings are reported rather than silently rewriting scientific decisions. The strong tier opens only when C5 (opacity) and C6 (chronology) are adjudicated. The reproduction workflow sets `TIMUCUA_EXT` and restores external datasets at the exact commits recorded in `cldf/provenance.json`. The reproduction sequence no longer creates an extra manifest; the pre-registered hypotheses and decision rules remain unchanged.
 
 ## SQLite rebuild comparison
 
