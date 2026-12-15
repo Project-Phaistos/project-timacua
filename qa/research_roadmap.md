@@ -2,7 +2,7 @@
 
 ## Status and limits
 
-The public release contains 67 languages, 100 concepts, 6,799 forms, 2,424 cognate judgments, 607 comparisons, 32 test rows and 24 place-name records. The release rebuild and integrity workflows verify that the published CLDF, SQLite database, tables and website can be reconstructed consistently.
+The public release contains 67 languages, 100 concepts, 6,799 forms, 2,424 cognate judgments, 607 comparisons, 32 test rows and 24 place-name records. The release rebuild and integrity workflows verify that the published CLDF, SQLite database, tables and website can be reconstructed consistently. The full downstream analysis pipeline also completed successfully on 15 December 2026 (PR commit `22bedfdb37f3c9f6eb51865d2883a9e9b079f22e`; [workflow run 9](https://github.com/Project-Phaistos/project-timacua/actions/runs/49426140821)). Its H2/H3/H4 statistics and candidate rankings agree with the committed `cldf/tests.csv` and `cldf/candidates.csv` at published precision. The run artifact and detailed findings are recorded in [`analysis_reproduction_2026-12.md`](analysis_reproduction_2026-12.md).
 
 Those checks are not a rerun of the linguistic analyses. The downstream analysis reproduction is a separate workflow and must complete successfully before its outputs can be treated as newly reproduced results. The current contact-detection audit contains five heterogeneous diagnostic cases: two inheritance checks, one pidgin/lexifier comparison and two contact-context stress tests. Three are detected and two are not, but the aggregate 3/5 is not a sensitivity estimate; there is no defensible negative-control panel from which to estimate specificity.
 
