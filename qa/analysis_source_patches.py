@@ -26,6 +26,14 @@ def patch_source(root: Path) -> None:
     elif PORTABLE_EXT not in source:
         raise RuntimeError("common.py contains neither the known legacy fallback nor the maintained portable path")
 
+    validation = root / "analysis" / "src" / "03_validation.py"
+    validation_source = validation.read_text(encoding="utf-8")
+    validation_source = validation_source.replace(
+        "Known case: Spanish loans in nine WOLD languages",
+        "Known case: Spanish loans in seven WOLD languages",
+    )
+    validation.write_text(validation_source, encoding="utf-8")
+
 
 def correct_h1_output(root: Path) -> None:
     out = root / "analysis" / "results" / "h1_hitchiti"
