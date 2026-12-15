@@ -3,14 +3,14 @@
 Run from the repository root:
 
 - `python qa/check_release.py` validates row counts, unique IDs, foreign keys and CLDF extents for the public data.
-- `python qa/calibration_report.py` regenerates the frozen five-positive-control contact-detection summary.
+- `python qa/calibration_report.py` regenerates the five-positive-control contact-detection summary from the committed test table.
 - `python qa/audit_analysis_source.py` checks the archived analysis code for portability and decision-rule hazards.
 - `python qa/compare_sqlite.py` compares rebuilt SQLite table contents and schema definitions with the committed database.
 - `python -m unittest discover -s tests -v` tests the archival-text annotation validator.
 
 ## Contact-detection calibration
 
-The calibration audit isolates five frozen positive-control tests. Three are detected and two are missed. The missed Yuchi–Creek and Natchez–Creek controls show why a null result cannot rule out small or localized contact layers. Five selected controls do not estimate general sensitivity, and the current table has no sufficiently defined negative-control panel for estimating specificity.
+The calibration audit isolates five existing positive-control tests. Three are detected and two are missed. The missed Yuchi–Creek and Natchez–Creek controls show why a null result cannot rule out small or localized contact layers. Five selected controls do not estimate general sensitivity, and the current table has no sufficiently defined negative-control panel for estimating specificity.
 
 The next experiment is specified in [`calibration_design.md`](calibration_design.md), with an intentionally empty, source-backed control-entry template in [`calibration_controls_template.csv`](calibration_controls_template.csv). The template is not a dataset and contains no invented control examples.
 
@@ -18,13 +18,15 @@ The next experiment is specified in [`calibration_design.md`](calibration_design
 
 The committed machine-readable findings are in [`analysis_source_audit.json`](analysis_source_audit.json); CI regenerates the file and checks that it is unchanged.
 
-The archived code counts five assessable criteria and requires six for the strong candidate tier, so no candidate can reach it. That is the registered rule: the frozen pre-registration says the strong tier "is unreachable in the pilot because C5 and C6 cannot be assessed", and the audit checks that the sentence is present. In the pilot no candidate survives Benjamini–Hochberg correction and none meets more than four criteria, so no threshold would have changed a tier. The audit also detects an environment-specific absolute fallback path for external datasets. The H1 source-check script separately corrects an archived negative count of -6 caused by bitwise inversion of an object column.
+The archived code counts five assessable criteria and requires six for the strong candidate tier, so no candidate can reach it. That is the registered rule: the pre-registration says the strong tier "is unreachable in the pilot because C5 and C6 cannot be assessed", and the audit checks that the sentence is present. In the pilot no candidate survives Benjamini–Hochberg correction and none meets more than four criteria, so no threshold would have changed a tier. The audit also detects an environment-specific absolute fallback path for external datasets. The H1 source-check script separately corrects an archived negative count of -6 caused by bitwise inversion of an object column.
 
-These findings are reported rather than silently rewriting scientific decisions. The strong tier opens only when C5 (opacity) and C6 (chronology) are adjudicated. The reproduction workflow sets `TIMUCUA_EXT` and restores external datasets at the exact commits recorded in `cldf/provenance.json`.
+These findings are reported rather than silently rewriting scientific decisions. The strong tier opens only when C5 (opacity) and C6 (chronology) are adjudicated. The reproduction workflow sets `TIMUCUA_EXT` and restores external datasets at the exact commits recorded in `cldf/provenance.json`. The former hash-freeze helper has been removed from the reproduction sequence; the pre-registered hypotheses and decision rules remain unchanged.
 
 ## SQLite rebuild comparison
 
 The rebuild workflow regenerates CLDF, SQLite, wide tables and the website from the archived source package. The SQLite comparator distinguishes binary-file changes from changes to actual table contents or schema. Machine-readable source, calibration and SQLite comparison reports are published as GitHub Actions artifacts.
+
+See [`research_roadmap.md`](research_roadmap.md) for the proposed validation and research sequence.
 
 ## Scope
 

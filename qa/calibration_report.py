@@ -23,7 +23,7 @@ def main():
         and row.get("Status", "").strip().lower() == "validation (before freezing)"
     ]
     if len(controls) != 5:
-        raise SystemExit(f"Expected 5 frozen positive controls; found {len(controls)}.")
+        raise SystemExit(f"Expected 5 existing positive controls; found {len(controls)}.")
 
     positives = []
     for row in controls:
@@ -44,7 +44,7 @@ def main():
     report = {
         "title": "Timucua contact-detection calibration audit",
         "source": "cldf/tests.csv",
-        "source_scope": "five frozen positive-control tests; no newly run simulations",
+        "source_scope": "five existing positive-control tests; no newly run simulations",
         "positive_controls": positives,
         "summary": {
             "positive_controls": len(positives),

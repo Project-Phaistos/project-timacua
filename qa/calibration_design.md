@@ -2,13 +2,13 @@
 
 ## Current evidence
 
-The frozen calibration table contains five positive controls. Three are detected and two are missed. In particular, the method does not detect the documented Yuchi–Creek and Natchez–Creek cases at 33 and 38 shared concepts. This is a warning against interpreting a null Mikasuki–Timucua result as evidence that no individual words were borrowed.
+The current calibration table contains five positive controls. Three are detected and two are missed. In particular, the method does not detect the documented Yuchi–Creek and Natchez–Creek cases at 33 and 38 shared concepts. This is a warning against interpreting a null Mikasuki–Timucua result as evidence that no individual words were borrowed.
 
-The current controls are too few and too heterogeneous to estimate general sensitivity. The table also lacks a sufficiently defined gold-standard negative panel, so it cannot estimate specificity.
+These five controls are too few and too heterogeneous to estimate general sensitivity. The table also lacks a sufficiently defined gold-standard negative panel, so it cannot estimate specificity.
 
 ## Next benchmark release
 
-Do not tune on the existing five controls and then report them as independent validation. Build a larger, literature-adjudicated panel and separate it by language pair before tuning.
+Do not tune on the existing five controls and then report them as independent validation. Build a larger, literature-adjudicated panel and separate it by language pair before tuning. Keep the current five pairs as a historical reference set; do not use them both to tune thresholds and to claim independent validation.
 
 ### 1. Gold-standard control panel
 

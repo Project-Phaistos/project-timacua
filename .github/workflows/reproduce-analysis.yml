@@ -1,4 +1,4 @@
-name: Reproduce Timucua analysis from frozen inputs
+name: Reproduce Timucua downstream analysis
 
 on:
   workflow_dispatch:
@@ -21,9 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Expand frozen analysis package
-        run: unzip -q analysis_all.zip
-      - name: Restore upstream datasets at frozen provenance commits
+      - name: Expand archived analysis package
+        run: |
+          unzip -q analysis_all.zip
+          # The former hash-freeze helper was an erroneous workflow step, not a research requirement.
+          rm -f analysis/src/08_freeze_prereg.py analysis/prereg/PREREG_HASHES.txt
+      - name: Restore upstream datasets at provenance-recorded commits
         run: |
           mkdir -p analysis/ext
           clone_at() {
@@ -40,7 +43,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install numpy pandas scipy rapidfuzz lingpy==2.6.14 lingrex pycldf morfessor python-igraph
-      - name: Re-run Stages 2 and 3 from frozen Stage 1 CLDF inputs
+          pip check
+      - name: Re-run Stages 2 and 3 from archived Stage 1 CLDF inputs
         working-directory: analysis/src
         run: |
           python 02_stage2_3_residue.py
@@ -51,9 +55,17 @@ jobs:
           python 05_similarity_grid.py pre
           python 06_placebo_and_calibration.py
           python 06b_stratified_check.py
-      - name: Re-freeze preregistration before Timucua similarity calculations
-        working-directory: analysis/src
-        run: python 08_freeze_prereg.py
+      - name: Record analysis environment
+        run: |
+          python -m pip freeze > analysis/reproduction-environment.txt
+          {
+            echo "analysis_archive_sha256=$(sha256sum analysis_all.zip | cut -d' ' -f1)"
+            echo "asjp=cf4bf0d13c95256b1b48f440d07c5c098500a770"
+            echo "wold=1df62b9bdc7292b35982aea49b4d5bd1951f6f3e"
+            echo "ids=bf6c9f8c7d25c15e61e338f3ed29ae46b844c0f8"
+            echo "wals=81298aa26d01fdc11b769bcc7fa87ad9e43d7ccd"
+            echo "concepticon=a89063d5657022a4ac11c557baef4958809e7c91"
+          } > analysis/reproduction-provenance.txt
       - name: Run confirmatory, secondary and addendum analyses
         working-directory: analysis/src
         run: |
@@ -63,17 +75,18 @@ jobs:
           python 10_apalachee_h4.py
           python 11_hitchiti_h1.py
           python 12_haas1937_boynton_checks.py
-      - name: Upload complete analysis outputs
+      - name: Upload analysis outputs and reproducibility record
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: timucua-frozen-inputs-reproduction
+          name: timucua-downstream-analysis-reproduction
           path: |
-            analysis/prereg/PREREG_HASHES.txt
             analysis/src/
             analysis/README.md
             analysis/results/
             analysis/validation/
             analysis/cldf/
+            analysis/reproduction-environment.txt
+            analysis/reproduction-provenance.txt
           if-no-files-found: warn
           retention-days: 30
