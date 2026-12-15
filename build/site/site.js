@@ -505,32 +505,54 @@
 })();
 
 
-/* Primary section navigation: expose every research section without a long scrolling page. */
+/* Primary section navigation: real tabs, with no page scrolling. */
 (function () {
   "use strict";
-  var nav = document.querySelector(".masthead nav");
+  var nav = document.querySelector(".section-tabs");
   var main = document.getElementById("main");
   if (!nav || !main) return;
-  var links = Array.prototype.slice.call(nav.querySelectorAll("a[href^='#']"));
-  var sections = Array.prototype.slice.call(main.querySelectorAll(":scope > section[id]"));
-  function activate(id, updateHash) {
-    if (!sections.some(function (section) { return section.id === id; })) id = "findings";
-    sections.forEach(function (section) { section.hidden = section.id !== id; });
-    links.forEach(function (link) {
-      var active = link.getAttribute("href") === "#" + id;
-      if (active) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-      link.classList.toggle("is-active", active);
+  var tabs = Array.prototype.slice.call(nav.querySelectorAll('[role="tab"][data-tab]'));
+  var panels = Array.prototype.slice.call(main.querySelectorAll(":scope > section[id]"));
+  function activate(id, updateHash, moveFocus) {
+    if (!panels.some(function (panel) { return panel.id === id; })) id = "findings";
+    panels.forEach(function (panel) {
+      var active = panel.id === id;
+      panel.hidden = !active;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", "tab-" + panel.id);
+      panel.setAttribute("tabindex", "0");
+    });
+    tabs.forEach(function (tab) {
+      var active = tab.dataset.tab === id;
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.tabIndex = active ? 0 : -1;
+      tab.classList.toggle("is-active", active);
     });
     if (updateHash && window.location.hash !== "#" + id) window.history.replaceState(null, "", "#" + id);
+    if (moveFocus) {
+      var activeTab = tabs.filter(function (tab) { return tab.dataset.tab === id; })[0];
+      if (activeTab) activeTab.focus();
+    }
   }
   nav.addEventListener("click", function (event) {
-    var link = event.target.closest("a[href^='#']");
-    if (!link || !nav.contains(link)) return;
-    event.preventDefault();
-    activate(link.getAttribute("href").slice(1), true);
-    main.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    var tab = event.target.closest('[role="tab"][data-tab]');
+    if (!tab || !nav.contains(tab)) return;
+    activate(tab.dataset.tab, true, false);
   });
-  activate(window.location.hash.slice(1) || "findings", false);
-  window.addEventListener("hashchange", function () { activate(window.location.hash.slice(1), false); });
+  nav.addEventListener("keydown", function (event) {
+    var tab = event.target.closest('[role="tab"][data-tab]');
+    if (!tab) return;
+    var index = tabs.indexOf(tab);
+    var next = null;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    if (next !== null) {
+      event.preventDefault();
+      activate(tabs[next].dataset.tab, true, true);
+    }
+  });
+  activate(window.location.hash.slice(1) || "findings", false, false);
+  window.addEventListener("hashchange", function () { activate(window.location.hash.slice(1), false, false); });
 })();
