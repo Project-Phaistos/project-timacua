@@ -22,10 +22,17 @@
     <img class="brand-mark" src="{{LOGO}}" alt="" width="28" height="31">
     <span>Phaistos Labs</span>
   </a>
-  <nav aria-label="Sections">
+  <nav aria-label="Project sections">
     <a href="#findings">Findings</a>
+    <a href="#words">Word explorer</a>
+    <a href="#beside">Comparisons</a>
+    <a href="#tests">Tests</a>
+    <a href="#candidates">Candidate words</a>
+    <a href="#places">Place names</a>
+    <a href="#languages">Languages</a>
     <a href="#method">Method</a>
     <a href="#files">Data</a>
+    <a href="#sources">Sources</a>
   </nav>
 </header>
 
@@ -140,7 +147,7 @@
   </details>
 </section>
 
-<section id="method" class="prose-section">
+<section hidden id="method" class="prose-section">
   <h2>How it was done</h2>
   <div class="with-margin">
     <div class="col">
@@ -164,12 +171,12 @@
   </div>
 </section>
 
-<section id="files" class="prose-section">
+<section hidden id="files" class="prose-section">
   <h2>Using the data</h2>
   <div class="with-margin">
     <div class="col">
       <p>Everything on this page comes from the repository's <code>cldf/</code> folder, a <a href="https://cldf.clld.org">Cross-Linguistic Data Formats</a> wordlist that validates with <code>cldf validate</code>, and from its SQLite copy in <code>db/</code>.</p>
-      <p>The September 2024 Broadwell dictionary is now available as a searchable metadata index, with its status labels and PDF page references. The dictionary itself is at <a href="https://www.webonary.org/timucua/">Webonary</a>. See the <a href="https://raw.githubusercontent.com/Project-Phaistos/project-timacua/main/sources/broadwell_dictionary_index.csv">dictionary index</a>, the <a href="https://raw.githubusercontent.com/Project-Phaistos/project-timacua/main/sources/broadwell_cldf_exact_form_matches.csv">Timucua form cross-check</a>, the <a href="https://raw.githubusercontent.com/Project-Phaistos/project-timacua/main/sources/broadwell_candidate_audit.csv">review of three possible comparisons</a>, and a <a href="https://raw.githubusercontent.com/Project-Phaistos/project-timacua/main/sources/broadwell_semantic_review.csv">page-linked semantic review queue</a>. The queue includes three manually reviewed entries; most meanings and concept links remain pending human review. The index is not a replacement for the dictionary or a claim that every entry is ready for statistical analysis.</p>
+      <p>The September 2024 Broadwell dictionary is now available as a searchable metadata index, with its status labels and PDF page references. The dictionary itself is at <a href="https://www.webonary.org/timucua/">Webonary</a>. See the <a href="https://raw.githubusercontent.com/Project-Phaistos/project-timucua/main/sources/broadwell_dictionary_index.csv">dictionary index</a>, the <a href="https://raw.githubusercontent.com/Project-Phaistos/project-timucua/main/sources/broadwell_cldf_exact_form_matches.csv">Timucua form cross-check</a>, the <a href="https://raw.githubusercontent.com/Project-Phaistos/project-timucua/main/sources/broadwell_candidate_audit.csv">review of three possible comparisons</a>, and a <a href="https://raw.githubusercontent.com/Project-Phaistos/project-timucua/main/sources/broadwell_semantic_review.csv">page-linked semantic review queue</a>. The queue includes three manually reviewed entries; most meanings and concept links remain pending human review. The index is not a replacement for the dictionary or a claim that every entry is ready for statistical analysis.</p>
       <dl class="files" id="files-list"></dl>
       <h3>Querying it</h3>
 <pre><code>import sqlite3
@@ -184,7 +191,7 @@ db.execute("""select language, original, form, source
   </div>
 </section>
 
-<section id="sources" class="prose-section">
+<section hidden id="sources" class="prose-section">
   <h2>Sources, licences and care</h2>
   <div class="with-margin">
     <div class="col">
