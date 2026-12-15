@@ -31,7 +31,7 @@ A CLDF database comparing Timucua with the Muskogean languages of the Southeast 
 ### Tables
 
 - **forms.csv.** `Value` keeps the source spelling (ASJP code, Gatschet, Haas or Kimball). `Form` and `Segments` give the normalized IPA. `Normalization` logs each rule applied. The flags record the Stage 2 and 3 results: `Muskogean_Residue` (no cognate in another Muskogean language), `Strict_Residue`, `European_Flag`, `Loose_Mapping`, and Kimball's expert judgment for Apalachee (`Expert_Muskogean_Cognate`).
-- **cognates.csv.** Automated cognate sets (LexStat and SCA) from the frozen Stage 2 run (`main-…`) and from the rerun with Hitchiti (`h1-…`).
+- **cognates.csv.** Automated cognate sets (LexStat and SCA) from the original Stage 2 run (`main-…`) and from the rerun with Hitchiti (`h1-…`).
 - **comparisons.csv.** For every concept shared with Timucua, each Southeastern list's best form pair, SCA, NED and TPG similarity, its rank among all 87 Timucua concepts, and the candidate p-value. `Analysis_Status` says whether the pair was a pre-registered test or is descriptive only.
 - **tests.csv.** All 32 aggregate tests: the H2 confirmatory and secondary tests, H3, H4, the Hitchiti check, the exploratory Warao run and the calibrations.
 - **candidates.csv.** Candidate-loan tables from every analysis, in both directions.
@@ -45,7 +45,7 @@ The project website is published from `docs/` on the `main` branch using GitHub 
 
 ## Release integrity checks
 
-Run `python qa/check_release.py` to verify CLDF release integrity and `python qa/calibration_report.py` to reproduce the five-control contact-detection audit. The audit shows 3 detections and 2 misses, including the Yuchi–Creek and Natchez–Creek positive controls; it is not a general sensitivity estimate and the current controls do not estimate specificity. The [GitHub Actions release check](.github/workflows/release-qa.yml) also expands the archived source, rebuilds the CLDF, SQLite database, wide tables and website, validates the rebuilt data, runs unit tests for the archival-text annotation validator and checks that the calibration report is reproducible. The text annotation prototype preserves source spelling separately from normalization, segmentation and interpretation; it contains no invented transcriptions. See [`qa/README.md`](qa/README.md) and [`tools/timucua_text/`](tools/timucua_text/README.md).
+Run `python qa/check_release.py` to verify CLDF release integrity and `python qa/calibration_report.py` to reproduce the five-case diagnostic audit. The cases mix inheritance, a pidgin/lexifier comparison and contact-context stress tests; the aggregate 3/5 is not a sensitivity estimate. See [`qa/calibration_controls.md`](qa/calibration_controls.md). The [GitHub Actions release check](.github/workflows/release-qa.yml) also expands the archived source, rebuilds the CLDF, SQLite database, wide tables and website, validates the rebuilt data, runs unit tests for the archival-text annotation validator and checks that the calibration report is reproducible. The text annotation prototype preserves source spelling separately from normalization, segmentation and interpretation; it contains no invented transcriptions. See [`qa/README.md`](qa/README.md) and [`tools/timucua_text/`](tools/timucua_text/README.md).
 
 ## Quick start
 
@@ -69,10 +69,10 @@ Or with pycldf: `Wordlist.from_metadata("cldf/Wordlist-metadata.json")`.
 ## Results so far
 
 - **H2 (pre-registered): no large Timucua layer detected.** Mikasuki residue × Timucua gives z = 0.64 and p = 0.2594; the two-way maximum is p = 0.5686. Timucua ranks 29th of 51 candidate donors. This does not rule out smaller or localised contact.
-- **The null is bounded.** The same design detects inheritance and pidginization but misses documented Yuchi–Creek and Natchez–Creek contact at 33 to 38 concepts. It rules out only a large layer.
+- **The null is bounded.** The existing diagnostic set detects the two inheritance comparisons and the Mobilian Jargon–Choctaw pidgin/lexifier comparison, but not the Yuchi–Creek and Natchez–Creek contact-context stress tests at 33 to 38 concepts. These cases do not establish a general sensitivity estimate; the null result should not be used to exclude smaller or localized contact.
 - **H1:** the 3 Mikasuki residue words covered by 1880s Hitchiti (who, tree, fire) are all attested there, so they predate the move to Florida.
 - **H4:** Apalachee x Timucua is null too (z = −0.70).
-- **Post hoc lead, Muskogean into Timucua:** *efa* 'dog', *neha* 'grease', *ilake* 'night'.
+- **Lexical leads:** Gatschet explicitly reports Maskoki *ífa* 'dog' as transferred into Timucua; retain this as historically documented transfer. Timucua *ilaqe* 'night' and Muskogean *niɬaki* remain an exploratory comparison because regular sound correspondences have not been established. Do not treat Timucua *neha* 'grease' and Muskogean *niha* as a supported match: the current source audit does not establish the required meaning on the Muskogean side.
 - **Methods:** a plain permutation test flags 8 to 30% of unrelated pairs. The two-way rank rule used here brings that to about 2%.
 
 **Reading `comparisons.csv`.** A candidate p-value ranks one pair against the other 86 Timucua concepts, so its floor is 0.0115. Short forms reach that floor by chance (*ma* 'that' matches in five languages). Only the analyses marked as tests in `Analysis_Status` and `tests.csv` were pre-registered; the rest is descriptive.
@@ -90,7 +90,7 @@ The full analysis source is preserved in [`analysis_all.zip`](analysis_all.zip).
 
 ## Reproduce the analysis
 
-The archived package contains the Stage 1 CLDF inputs and the analysis protocol. The complete downstream analysis can be rerun against the documented source data:
+The archived package contains the Stage 1 CLDF inputs and analysis protocol. The downstream analysis can be rerun against the documented source data:
 
 ```bash
 unzip -q analysis_all.zip
@@ -109,7 +109,9 @@ python 11_hitchiti_h1.py
 python 12_haas1937_boynton_checks.py
 ```
 
-The [reproduction workflow](.github/workflows/reproduce-analysis.yml) runs this sequence on GitHub Actions and uploads the generated outputs. It starts from the archived, frozen Stage 1 inputs; it does not refetch or rebuild those inputs from current upstream repositories. The separate [release rebuild workflow](.github/workflows/rebuild-release.yml) reconstructs the public CLDF, SQLite database and website from the archived analysis results plus the checked-in build scripts. These are distinct operations.
+The [reproduction workflow](.github/workflows/reproduce-analysis.yml) runs this sequence on GitHub Actions and uploads the generated outputs. It starts from the archived Stage 1 inputs; it does not refetch or rebuild those inputs from current upstream repositories. The separate [release rebuild workflow](.github/workflows/rebuild-release.yml) reconstructs the public CLDF, SQLite database and website from the archived analysis results plus the checked-in build scripts. These are distinct operations.
+
+See [`qa/research_roadmap.md`](qa/research_roadmap.md) for the next research and validation phase.
 
 ## Sources and licences
 

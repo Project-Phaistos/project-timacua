@@ -1,6 +1,6 @@
 """Build the Project Phaistos comparative database (CLDF Wordlist + SQLite + wide tables).
 
-Inputs come from ../analysis (the frozen Timucua pilot). Run from the repo root:
+Inputs come from ../analysis (the pre-registered Timucua pilot). Run from the repo root:
 
     python3 build/build_db.py
     cldf validate cldf/Wordlist-metadata.json
